@@ -1,0 +1,469 @@
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Code2,
+  Paintbrush,
+  Smartphone,
+  Rocket,
+  ArrowLeft,
+  CheckCircle2,
+} from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "motion/react";
+
+const description =
+  "Saya menyediakan berbagai layanan digital seperti pembuatan website, desain UI modern, dan optimasi performa.";
+
+const services = [
+  {
+    id: "web-dev",
+    icon: Code2,
+    title: "Web Development",
+    text: "Website modern, cepat & responsive.",
+    badge: "Fullstack / Frontend",
+    summary:
+      "Membangun website atau aplikasi web interaktif dengan struktur komponen yang rapi, mudah dikembangkan, dan nyaman dipakai.",
+    highlights: [
+      "Struktur kode bersih & modular",
+      "Interaksi dan state yang responsif",
+      "Siap di-deploy ke hosting modern",
+    ],
+  },
+  {
+    id: "ui-design",
+    icon: Paintbrush,
+    title: "UI Design",
+    text: "Desain clean & user-friendly.",
+    badge: "Visual & Hierarchy",
+    summary:
+      "Menata layout, tipografi, kontras warna, dan jarak antar elemen agar tampilan terasa modern serta mudah dibaca.",
+    highlights: [
+      "Konsistensi warna & spacing",
+      "Hierarki visual yang jelas",
+      "Transisi halus tanpa mengganggu konten",
+    ],
+  },
+  {
+    id: "responsive",
+    icon: Smartphone,
+    title: "Responsive",
+    text: "Tampilan semua device aman.",
+    badge: "Mobile First",
+    summary:
+      "Menyesuaikan grid, teks, dan komponen agar tetap proporsional di HP, tablet, laptop, maupun layar lebar.",
+    highlights: [
+      "Bebas geser horizontal di mobile",
+      "Tombol & area sentuh pas di layar kecil",
+      "Penyesuaian tata letak otomatis",
+    ],
+  },
+  {
+    id: "performance",
+    icon: Rocket,
+    title: "Performance",
+    text: "Loading cepat & ringan.",
+    badge: "Speed & Smoothness",
+    summary:
+      "Menjaga performa animasi dan rendering tetap ringan agar perpindahan tab maupun scroll terasa mulus.",
+    highlights: [
+      "Animasi spring & transform yang ringan",
+      "Fallback aman agar tidak blank",
+      "Pengalaman buka bagian yang cepat",
+    ],
+  },
+];
+
+function ServiceCard3D({ service, index, isInView, onOpenTab }) {
+  const { icon: Icon, title, text, badge } = service;
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+
+  const smoothX = useSpring(rawX, { stiffness: 220, damping: 20, mass: 0.65 });
+  const smoothY = useSpring(rawY, { stiffness: 220, damping: 20, mass: 0.65 });
+
+  const rotateY = useTransform(smoothX, [-1, 1], [-11, 11]);
+  const rotateX = useTransform(smoothY, [-1, 1], [11, -11]);
+  const depthX = useTransform(smoothX, [-1, 1], [-5, 5]);
+  const depthY = useTransform(smoothY, [-1, 1], [-5, 5]);
+
+  const handlePointerMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    rawX.set(Math.max(-1, Math.min(1, nx)));
+    rawY.set(Math.max(-1, Math.min(1, ny)));
+  };
+
+  const handlePointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <motion.article
+      className="service-card"
+      onClick={onOpenTab}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpenTab();
+        }
+      }}
+      initial={false}
+      animate={{
+        opacity: isInView ? 1 : 0.95,
+        y: isInView ? 0 : 12,
+      }}
+      whileHover={{ scale: 1.03, z: 24 }}
+      whileTap={{ scale: 0.97, z: 8 }}
+      transition={{
+        opacity: {
+          duration: 0.45,
+          delay: Math.min(index * 0.06, 0.3),
+          ease: [0.22, 1, 0.36, 1],
+        },
+        y: {
+          duration: 0.45,
+          delay: Math.min(index * 0.06, 0.3),
+          ease: [0.22, 1, 0.36, 1],
+        },
+        scale: { type: "spring", stiffness: 300, damping: 22 },
+      }}
+      style={{
+        "--delay": `${index * 80}ms`,
+        perspective: 950,
+        transformStyle: "preserve-3d",
+        rotateX,
+        rotateY,
+        cursor: "pointer",
+        position: "relative",
+      }}
+    >
+      <motion.span
+        className="service-icon"
+        style={{
+          x: depthX,
+          y: depthY,
+          transform: "translateZ(18px)",
+        }}
+      >
+        <Icon size={25} strokeWidth={1.8} />
+      </motion.span>
+
+      <motion.div style={{ transform: "translateZ(12px)" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "8px",
+          }}
+        >
+          <h3 style={{ color: "#0f172a", margin: 0 }}>{title}</h3>
+          <span
+            style={{
+              fontSize: "11px",
+              fontWeight: 600,
+              padding: "3px 9px",
+              borderRadius: "999px",
+              background: "rgba(37, 99, 235, 0.1)",
+              border: "1px solid rgba(37, 99, 235, 0.22)",
+              color: "#1d4ed8",
+            }}
+          >
+            {badge}
+          </span>
+        </div>
+        <p style={{ color: "#475569", marginTop: "8px" }}>{text}</p>
+        <span
+          style={{
+            display: "inline-block",
+            marginTop: "10px",
+            fontSize: "12px",
+            fontWeight: 600,
+            color: "#2563eb",
+          }}
+        >
+          Buka tab detail →
+        </span>
+      </motion.div>
+
+      <motion.span
+        className="card-index"
+        style={{
+          transform: "translateZ(20px)",
+          color: "#64748b",
+        }}
+      >
+        0{index + 1}
+      </motion.span>
+    </motion.article>
+  );
+}
+
+export default function Services() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: "some" });
+  const [typed, setTyped] = useState("");
+  const [activeTabId, setActiveTabId] = useState(null);
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setTyped(description.slice(0, index));
+      if (index >= description.length) {
+        window.clearInterval(timer);
+      }
+    }, 25);
+
+    return () => window.clearInterval(timer);
+  }, [isInView]);
+
+  const activeService =
+    services.find((item) => item.id === activeTabId) || null;
+  const ActiveIcon = activeService?.icon || Code2;
+
+  return (
+    <motion.section
+      ref={sectionRef}
+      className="content-section services-section"
+      id="services"
+      initial={false}
+      animate={{
+        opacity: isInView ? 1 : 0.95,
+        y: isInView ? 0 : 12,
+      }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      style={{ minHeight: "380px" }}
+    >
+      <div className="section-shell services-layout">
+        <div className="section-copy">
+          <span className="eyebrow">WHAT I CAN DO</span>
+          <h2>
+            My <span>Services</span>
+          </h2>
+          <div className="accent-line" />
+          <p>
+            {typed || description}
+            <span className="typing-caret" />
+          </p>
+        </div>
+
+        <div style={{ width: "100%", perspective: "1100px" }}>
+          <AnimatePresence mode="wait">
+            {!activeService ? (
+              <motion.div
+                key="all-services-tab"
+                initial={{ opacity: 0, x: -18, rotateY: -4 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0 }}
+                exit={{ opacity: 0, x: -18, rotateY: -4 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="services-grid"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {services.map((service, index) => (
+                  <ServiceCard3D
+                    key={service.id}
+                    service={service}
+                    index={index}
+                    isInView={isInView}
+                    onOpenTab={() => setActiveTabId(service.id)}
+                  />
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`tab-${activeService.id}`}
+                initial={{ opacity: 0, x: 24, rotateY: 5 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0 }}
+                exit={{ opacity: 0, x: 24, rotateY: 5 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  padding: "24px",
+                  borderRadius: "20px",
+                  background: "linear-gradient(160deg, #0f172a 0%, #09101d 100%)",
+                  border: "1px solid rgba(56, 189, 248, 0.28)",
+                  boxShadow: "0 22px 48px rgba(15, 23, 42, 0.22)",
+                  transformStyle: "preserve-3d",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "12px",
+                    marginBottom: "20px",
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveTabId(null)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "8px 14px",
+                      borderRadius: "999px",
+                      border: "1px solid rgba(148, 163, 184, 0.3)",
+                      background: "rgba(30, 41, 59, 0.9)",
+                      color: "#f8fafc",
+                      fontSize: "13px",
+                      fontWeight: 500,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <ArrowLeft size={15} />
+                    <span>Kembali</span>
+                  </button>
+
+                  <div
+                    role="tablist"
+                    aria-label="Pilih tab layanan"
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "6px",
+                    }}
+                  >
+                    {services.map((tab) => {
+                      const isCurrent = tab.id === activeService.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isCurrent}
+                          onClick={() => setActiveTabId(tab.id)}
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            border: isCurrent
+                              ? "1px solid rgba(56, 189, 248, 0.65)"
+                              : "1px solid rgba(148, 163, 184, 0.2)",
+                            background: isCurrent
+                              ? "rgba(37, 99, 235, 0.28)"
+                              : "rgba(15, 23, 42, 0.75)",
+                            color: isCurrent ? "#f8fafc" : "#94a3b8",
+                            fontSize: "12px",
+                            cursor: "pointer",
+                          }}
+                        >
+                          {tab.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    marginBottom: "12px",
+                  }}
+                >
+                  <span
+                    className="service-icon"
+                    style={{
+                      margin: 0,
+                      color: "#38bdf8",
+                      background: "rgba(56, 189, 248, 0.12)",
+                      borderColor: "rgba(56, 189, 248, 0.28)",
+                    }}
+                  >
+                    <ActiveIcon size={22} strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <span
+                      style={{
+                        fontSize: "11.5px",
+                        fontWeight: 700,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#38bdf8",
+                      }}
+                    >
+                      {activeService.badge}
+                    </span>
+                    <h3
+                      style={{
+                        margin: "2px 0 0",
+                        fontSize: "21px",
+                        color: "#f8fafc",
+                      }}
+                    >
+                      {activeService.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p
+                  style={{
+                    margin: "0 0 16px",
+                    fontSize: "14.5px",
+                    lineHeight: 1.7,
+                    color: "#cbd5e1",
+                  }}
+                >
+                  {activeService.summary}
+                </p>
+
+                <ul
+                  style={{
+                    listStyle: "none",
+                    padding: 0,
+                    margin: 0,
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                    gap: "10px",
+                  }}
+                >
+                  {activeService.highlights.map((item) => (
+                    <li
+                      key={item}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        fontSize: "13.5px",
+                        color: "#e2e8f0",
+                        background: "rgba(30, 41, 59, 0.65)",
+                        padding: "10px 12px",
+                        borderRadius: "12px",
+                        border: "1px solid rgba(148, 163, 184, 0.16)",
+                      }}
+                    >
+                      <CheckCircle2
+                        size={16}
+                        style={{ flexShrink: 0, color: "#38bdf8" }}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </motion.section>
+  );
+}

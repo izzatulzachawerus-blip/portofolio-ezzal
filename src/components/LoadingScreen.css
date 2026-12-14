@@ -1,0 +1,219 @@
+/*
+From Uiverse.io by AqFox - https://uiverse.io/AqFox/young-dragon-29
+MIT License, Copyright (c) AqFox (Aquilix)
+*/
+
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.16), transparent 55%),
+    linear-gradient(180deg, #0c1426 0%, #09101d 100%);
+  color: #f8fafc;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.45s ease,
+    transform 0.45s ease;
+}
+
+.preloader-overlay.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.preloader-card {
+  width: min(340px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 28px 24px;
+}
+
+.preloader-stage {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+/* 3D Cube Spinner dari Uiverse (AqFox / young-dragon-29) */
+.spinner {
+  width: 44px;
+  height: 44px;
+  animation: spinner-y0fdc1 2s infinite ease;
+  transform-style: preserve-3d;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.spinner.is-hidden {
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+}
+
+.spinner > div {
+  background-color: rgba(0, 77, 255, 0.2);
+  height: 100%;
+  position: absolute;
+  width: 100%;
+  border: 2px solid #004dff;
+}
+
+.spinner div:nth-of-type(1) {
+  transform: translateZ(-22px) rotateY(180deg);
+}
+
+.spinner div:nth-of-type(2) {
+  transform: rotateY(-270deg) translateX(50%);
+  transform-origin: top right;
+}
+
+.spinner div:nth-of-type(3) {
+  transform: rotateY(270deg) translateX(-50%);
+  transform-origin: center left;
+}
+
+.spinner div:nth-of-type(4) {
+  transform: rotateX(90deg) translateY(-50%);
+  transform-origin: top center;
+}
+
+.spinner div:nth-of-type(5) {
+  transform: rotateX(-90deg) translateY(50%);
+  transform-origin: bottom center;
+}
+
+.spinner div:nth-of-type(6) {
+  transform: translateZ(22px);
+}
+
+@keyframes spinner-y0fdc1 {
+  0% {
+    transform: rotate(45deg) rotateX(-25deg) rotateY(25deg);
+  }
+
+  50% {
+    transform: rotate(45deg) rotateX(-385deg) rotateY(25deg);
+  }
+
+  100% {
+    transform: rotate(45deg) rotateX(-385deg) rotateY(385deg);
+  }
+}
+
+/* Checkmark badge saat 100% */
+.preloader-check-badge {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #22c55e;
+  box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.16), 0 12px 28px rgba(34, 197, 94, 0.35);
+  opacity: 0;
+  transform: scale(0.45);
+  transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.preloader-check-badge.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.preloader-check-svg {
+  width: 30px;
+  height: 30px;
+}
+
+.preloader-check-path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+}
+
+.preloader-check-badge.is-visible .preloader-check-path {
+  animation: preloaderCheckDraw 0.36s ease 0.1s forwards;
+}
+
+@keyframes preloaderCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Indikator + Progress Bar 0% - 100% */
+.preloader-progress-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preloader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.preloader-percent {
+  color: #38bdf8;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.preloader-percent.is-done {
+  color: #4ade80;
+}
+
+.preloader-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: visible;
+}
+
+.preloader-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #004dff 0%, #38bdf8 100%);
+  transition: width 0.08s linear, background 0.25s ease;
+}
+
+.preloader-fill.is-done {
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+}
+
+/* Tanda penanda / marker yang jalan mengikuti persentase */
+.preloader-marker {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2.5px solid #2563eb;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+  transform: translate(-50%, -50%);
+  transition: left 0.08s linear, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.preloader-marker.is-done {
+  border-color: #22c55e;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+}
