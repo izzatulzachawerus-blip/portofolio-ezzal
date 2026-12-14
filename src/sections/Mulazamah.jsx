@@ -166,6 +166,34 @@ const items = [
     ],
   },
   {
+    id: "popup_python",
+    title: "RecipesFinder",
+    subtitle: "Deploy & latihan project web Django online.",
+    image: "/recipe.jpg",
+    alt: "Pythonanywhere",
+    tags: ["Project", "Django"],
+    category: "Project",
+    level: "Django",
+    summary:
+      "Implementasi pembelajaran pemrograman web menggunakan JS dan Dummyjson yang di-deploy secara online.",
+    highlights: [
+      "Backend JS aktif di cloud",
+      "Latihan finder, database & template",
+      "Bisa diakses langsung lewat browser",
+    ],
+    modalTitle: "Recipefinder — Recipe JS",
+    modalDesc:
+      "Akses hasil deployment latihan web Django online melalui tautan di bawah ini:",
+    links: [
+      {
+        label: "Buka Aplikasi Recipes",
+        meta: "Live Demo • izzal.Recipfinder.com",
+        href: "https://recipes-cook-culinova.netlify.app/",
+        type: "link",
+      },
+    ],
+  },
+  {
     id: "video3",
     title: "Al-Quran",
     subtitle: "Dokumentasi hafalan dan murojaah Al-Quran.",
