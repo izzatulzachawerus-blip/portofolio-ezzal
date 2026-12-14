@@ -166,14 +166,14 @@ const items = [
     ],
   },
   {
-    id: "popup_python",
+    id: "popup_JS",
     title: "RecipesFinder",
     subtitle: "Deploy & latihan project web Django online.",
     image: "/recipe.jpg",
     alt: "Pythonanywhere",
-    tags: ["Project", "Django"],
+    tags: ["Project", "Recipe"],
     category: "Project",
-    level: "Django",
+    level: "JS",
     summary:
       "Implementasi pembelajaran pemrograman web menggunakan JS dan Dummyjson yang di-deploy secara online.",
     highlights: [
