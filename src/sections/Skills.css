@@ -159,7 +159,7 @@
 .autopilot-portrait-wrap {
   position: relative;
   z-index: 5;
-  height: 120%;
+  height: 140%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
