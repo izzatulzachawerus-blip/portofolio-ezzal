@@ -13,7 +13,6 @@ export default function HeroConstellation3D() {
     const width = container.clientWidth || 540;
     const height = container.clientHeight || 540;
 
-    // Kamera dimajukan sedikit agar kubus tampak lebih besar
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(0, 0, 5.4);
 
@@ -30,7 +29,6 @@ export default function HeroConstellation3D() {
     const group = new THREE.Group();
     scene.add(group);
 
-    // Kubus diperbesar dari 3.2 menjadi 4.1
     const boxSize = 4.1;
     const boxGeo = new THREE.BoxGeometry(boxSize, boxSize, boxSize);
     const edgesGeo = new THREE.EdgesGeometry(boxGeo);
@@ -42,7 +40,6 @@ export default function HeroConstellation3D() {
     const wireframeBox = new THREE.LineSegments(edgesGeo, edgesMat);
     group.add(wireframeBox);
 
-    // Titik-titik node konstelasi di dalam kubus
     const nodeCount = 105;
     const half = boxSize * 0.45;
     const positions = new Float32Array(nodeCount * 3);
@@ -73,7 +70,6 @@ export default function HeroConstellation3D() {
     const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
     group.add(pointsMesh);
 
-    // Garis penghubung antar titik terdekat
     const maxSegments = (nodeCount * (nodeCount - 1)) / 2;
     const linePositions = new Float32Array(maxSegments * 6);
     const linesGeo = new THREE.BufferGeometry();
@@ -91,9 +87,16 @@ export default function HeroConstellation3D() {
     const linesMesh = new THREE.LineSegments(linesGeo, linesMat);
     group.add(linesMesh);
 
-    // Interaksi tilt pointer + tracking scroll
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    const scrollState = { current: window.scrollY || 0, target: window.scrollY || 0 };
+
+    const getScrollY = () =>
+      window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+
+    const scrollState = {
+      currentY: getScrollY(),
+      targetY: getScrollY(),
+      followY: getScrollY() * 0.85,
+    };
 
     const handlePointerMove = (e) => {
       const rect = container.getBoundingClientRect();
@@ -110,7 +113,7 @@ export default function HeroConstellation3D() {
     };
 
     const handleScroll = () => {
-      scrollState.target = window.scrollY || window.pageYOffset || 0;
+      scrollState.targetY = getScrollY();
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -186,20 +189,26 @@ export default function HeroConstellation3D() {
       linesGeo.setDrawRange(0, lineVertexIndex / 3);
       linesGeo.getAttribute("position").needsUpdate = true;
 
-      // Haluskan nilai pointer & scroll
-      pointer.x += (pointer.targetX - pointer.x) * 0.05;
-      pointer.y += (pointer.targetY - pointer.y) * 0.05;
+      pointer.x += (pointer.targetX - pointer.x) * 0.06;
+      pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
-      const prevScroll = scrollState.current;
-      scrollState.current += (scrollState.target - scrollState.current) * 0.08;
-      const scrollDelta = scrollState.current - prevScroll;
+      const prevY = scrollState.currentY;
+      scrollState.currentY += (scrollState.targetY - scrollState.currentY) * 0.14;
+      const scrollDelta = scrollState.currentY - prevY;
 
-      // Efek parallax ikut turun halus saat di-scroll + tambah rotasi
-      const followY = Math.min(scrollState.current * 0.28, 220);
-      container.style.transform = `translate3d(-24px, ${followY}px, 0)`;
+      // Ikuti arah scroll: scroll ke bawah -> turun ke bawah, scroll ke atas -> naik ke atas
+      const desiredY = scrollState.currentY * 0.85;
+      scrollState.followY += (desiredY - scrollState.followY) * 0.14;
 
-      group.rotation.y += 0.0032 + scrollDelta * 0.0045;
-      group.rotation.x += 0.0014 + scrollDelta * 0.0022;
+      container.style.position = "relative";
+      container.style.zIndex = "20";
+      container.style.pointerEvents = "none";
+      container.style.transform = `translate3d(-24px, ${scrollState.followY.toFixed(
+        1
+      )}px, 0)`;
+
+      group.rotation.y += 0.0032 + scrollDelta * 0.004;
+      group.rotation.x += 0.0014 + scrollDelta * 0.002;
       group.rotation.x += pointer.y * 0.015;
       group.rotation.y += pointer.x * 0.015;
 

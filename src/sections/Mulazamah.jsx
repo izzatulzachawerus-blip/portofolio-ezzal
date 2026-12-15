@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -19,7 +19,7 @@ const description =
 
 const items = [
   {
-    id: "video1",
+    id: "mulazamah-routine",
     title: "Mulazamah",
     subtitle: "Dokumentasi kajian dan setoran hafalan rutin.",
     image:
@@ -54,7 +54,7 @@ const items = [
     ],
   },
   {
-    id: "popup_aqidatuna",
+    id: "popup-aqidatuna",
     title: "Aqidatuna",
     subtitle: "Kajian akidah dasar dan ringkasan materi.",
     image: "/aqidatuna.png",
@@ -82,7 +82,7 @@ const items = [
     ],
   },
   {
-    id: "popup_fathulali",
+    id: "popup-fathulali",
     title: "Fathul Ali",
     subtitle: "Pembahasan kitab & catatan kajian rutin.",
     image: "/fathul ali.png",
@@ -110,7 +110,7 @@ const items = [
     ],
   },
   {
-    id: "popup_nabiyyuna",
+    id: "popup-nabiyyuna",
     title: "Nabiyyuna",
     subtitle: "Kajian sirah & keteladanan Nabi.",
     image: "/nabyyuna.png",
@@ -138,7 +138,7 @@ const items = [
     ],
   },
   {
-    id: "popup_python",
+    id: "popup-python",
     title: "Pythonanywhere",
     subtitle: "Deploy & latihan project web Django online.",
     image: "/python.png",
@@ -166,19 +166,19 @@ const items = [
     ],
   },
   {
-    id: "popup_JS",
+    id: "popup-recipes-finder",
     title: "RecipesFinder",
     subtitle: "Deploy & latihan project web Recipe online.",
     image: "/recipe.jpg",
-    alt: "Pythonanywhere",
+    alt: "RecipesFinder",
     tags: ["Project", "Recipe"],
     category: "Project",
     level: "JS",
     summary:
-      "Implementasi pembelajaran pemrograman web menggunakan JS dan Dummyjson yang di-deploy secara online.",
+      "Implementasi pembelajaran pemrograman web menggunakan JS dan DummyJSON yang di-deploy secara online.",
     highlights: [
-      "Backend JS aktif di cloud",
-      "Latihan finder, database & template",
+      "Integrasi data resep interaktif",
+      "Fitur pencarian & tampilan responsif",
       "Bisa diakses langsung lewat browser",
     ],
     modalTitle: "Recipefinder — Recipe JS",
@@ -187,46 +187,46 @@ const items = [
     links: [
       {
         label: "Buka Aplikasi Recipes",
-        meta: "Live Demo • izzal.Recipfinder.com",
+        meta: "Live Demo • recipes-cook-culinova.netlify.app",
         href: "https://recipes-cook-culinova.netlify.app/",
         type: "link",
       },
     ],
   },
   {
-    id: "popup_JS",
+    id: "popup-hsi-bs",
     title: "HSI-BS",
     subtitle: "Deploy & Membuat Kantin HSI-BS.",
     image: "/hsi.jpg",
-    alt: "Dashboard",
+    alt: "Kantin HSI-BS",
     tags: ["Project", "Kantin"],
     category: "Project",
     level: "JS-lanjutan",
     summary:
-      "Implementasi pembelajaran pemrograman web menggunakan JS dan Dummyjson yang di-deploy secara online.",
+      "Implementasi pembelajaran pemrograman web menggunakan JS lanjutan untuk antarmuka Kantin HSI-BS.",
     highlights: [
-      "Backend JS aktif di cloud",
-      "Latihan Pengulangan, database & template",
+      "Pengelolaan daftar & alur pemesanan",
+      "Struktur komponen interaktif",
       "Bisa diakses langsung lewat browser",
     ],
     modalTitle: "Dashboard — Kantin HSI-BS",
     modalDesc:
-      "Akses hasil deployment latihan Pengulangan online melalui tautan di bawah ini:",
+      "Akses hasil deployment latihan web Kantin HSI-BS melalui tautan di bawah ini:",
     links: [
       {
         label: "Buka Aplikasi Dashboard",
-        meta: "Live Demo • izzal.Kantin HSI-BS.com",
+        meta: "Live Demo • project-dashboard-hsibs.netlify.app",
         href: "https://project-dashboard-hsibs.netlify.app/",
         type: "link",
       },
     ],
   },
   {
-    id: "video3",
+    id: "quran-tahfidz",
     title: "Al-Quran",
     subtitle: "Dokumentasi hafalan dan murojaah Al-Quran.",
     image: "/Quran Light Spirituality - Free photo on Pixabay.jpg",
-    alt: "Quran",
+    alt: "Al-Quran",
     tags: ["Quran", "Hafalan"],
     category: "Quran",
     level: "Quran",
@@ -253,30 +253,285 @@ const items = [
 
 const filterCategories = ["Semua", "Study", "Routine", "Quran", "Project"];
 
+function wrapLoopOffset(value, cycleWidth) {
+  if (!cycleWidth || cycleWidth <= 0) return value;
+  let res = value % cycleWidth;
+  if (res > 0) res -= cycleWidth;
+  return res;
+}
+
+function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false }) {
+  return (
+    <article
+      className="mulazamah-card-item"
+      aria-hidden={isDuplicate || undefined}
+      tabIndex={isDuplicate ? -1 : 0}
+      role={isDuplicate ? undefined : "button"}
+      onClick={
+        isDuplicate
+          ? undefined
+          : () => {
+              if (shouldIgnoreClick()) return;
+              onSelect(item);
+            }
+      }
+      onKeyDown={
+        isDuplicate
+          ? undefined
+          : (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(item);
+              }
+            }
+      }
+      style={{
+        position: "relative",
+        flex: "0 0 clamp(300px, 31vw, 370px)",
+        width: "clamp(300px, 31vw, 370px)",
+        display: "flex",
+        alignItems: "center",
+        gap: "15px",
+        padding: "13px",
+        minHeight: "116px",
+        borderRadius: "18px",
+        overflow: "hidden",
+        cursor: "grab",
+        userSelect: "none",
+        background:
+          "linear-gradient(135deg, rgba(25, 37, 63, 0.9) 0%, rgba(16, 25, 45, 0.96) 100%)",
+        border: "1px solid rgba(148, 163, 184, 0.18)",
+        boxShadow:
+          "0 14px 30px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+      }}
+    >
+      <img
+        src={item.image}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        style={{
+          position: "absolute",
+          inset: "-12px",
+          width: "calc(100% + 24px)",
+          height: "calc(100% + 24px)",
+          objectFit: "cover",
+          opacity: 0.34,
+          filter: "blur(11px) saturate(1.3) contrast(1.05)",
+          transform: "scale(1.16)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(105deg, rgba(11, 18, 34, 0.52) 0%, rgba(15, 23, 42, 0.72) 52%, rgba(20, 31, 54, 0.84) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          flex: "0 0 88px",
+          width: "88px",
+          height: "88px",
+          borderRadius: "14px",
+          overflow: "hidden",
+          background: "#0f172a",
+          border: "1px solid rgba(255, 255, 255, 0.14)",
+          boxShadow: "0 8px 18px rgba(2, 6, 23, 0.45)",
+        }}
+      >
+        <img
+          src={item.image}
+          alt={isDuplicate ? "" : item.alt}
+          loading="eager"
+          draggable={false}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: "block",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(180deg, rgba(2, 6, 23, 0.52) 0%, transparent 58%)",
+          }}
+        />
+        <span
+          style={{
+            position: "absolute",
+            top: "6px",
+            left: "7px",
+            fontSize: "10px",
+            fontWeight: 700,
+            color: "#f8fafc",
+            textShadow: "0 1px 4px rgba(0, 0, 0, 0.85)",
+            letterSpacing: "0.02em",
+          }}
+        >
+          {item.level}
+        </span>
+      </div>
+
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          flex: 1,
+          minWidth: 0,
+          paddingRight: "4px",
+        }}
+      >
+        <h3
+          style={{
+            margin: "0 0 5px",
+            fontSize: "16px",
+            fontWeight: 700,
+            color: "#f8fafc",
+            lineHeight: 1.25,
+          }}
+        >
+          {item.title}
+        </h3>
+        <p
+          style={{
+            margin: 0,
+            fontSize: "12.5px",
+            lineHeight: 1.48,
+            color: "#cbd5e1",
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
+          {item.subtitle}
+        </p>
+      </div>
+    </article>
+  );
+}
+
 export default function Mulazamah() {
   const sectionRef = useRef(null);
+  const row1Ref = useRef(null);
+  const row2Ref = useRef(null);
   const modalBoxRef = useRef(null);
   const modalBackdropRef = useRef(null);
+
+  const dragStateRef = useRef({
+    activeRow: null,
+    startX: 0,
+    drag1: 0,
+    drag2: 0,
+    movedDistance: 0,
+    suppressClick: false,
+  });
 
   const [inView, setInView] = useState(false);
   const [typed, setTyped] = useState("");
   const [activeFilter, setActiveFilter] = useState("Semua");
   const [selectedItem, setSelectedItem] = useState(null);
 
-  const filteredItems =
-    activeFilter === "Semua"
-      ? items
-      : items.filter((item) => item.category === activeFilter);
+  const filteredItems = useMemo(
+    () =>
+      activeFilter === "Semua"
+        ? items
+        : items.filter((item) => item.category === activeFilter),
+    [activeFilter]
+  );
+
+  // Jika hasil filter cuma 1 item, tampilkan 1 baris dengan 1 kartu saja (tidak di-double)
+  const { row1Items, row2Items } = useMemo(() => {
+    if (filteredItems.length <= 1) {
+      return { row1Items: filteredItems, row2Items: [] };
+    }
+    const mid = Math.ceil(filteredItems.length / 2);
+    return {
+      row1Items: filteredItems.slice(0, mid),
+      row2Items: filteredItems.slice(mid),
+    };
+  }, [filteredItems]);
+
+  const shouldLoopRow1 = row1Items.length > 1;
+  const shouldLoopRow2 = row2Items.length > 1;
+
+  const shouldIgnoreClick = () => {
+    if (dragStateRef.current.suppressClick) {
+      dragStateRef.current.suppressClick = false;
+      return true;
+    }
+    return false;
+  };
+
+  const handleRowPointerDown = (rowNumber, e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") {
+      return;
+    }
+    dragStateRef.current.activeRow = rowNumber;
+    dragStateRef.current.startX = e.clientX;
+    dragStateRef.current.movedDistance = 0;
+    dragStateRef.current.suppressClick = false;
+  };
+
+  useEffect(() => {
+    const handlePointerMove = (e) => {
+      const ds = dragStateRef.current;
+      if (!ds.activeRow) return;
+
+      const deltaX = e.clientX - ds.startX;
+      ds.startX = e.clientX;
+      ds.movedDistance += Math.abs(deltaX);
+
+      if (ds.movedDistance > 6) {
+        ds.suppressClick = true;
+      }
+
+      if (ds.activeRow === 1) {
+        ds.drag1 += deltaX;
+      } else if (ds.activeRow === 2) {
+        ds.drag2 += deltaX;
+      }
+    };
+
+    const handlePointerUp = () => {
+      dragStateRef.current.activeRow = null;
+      window.setTimeout(() => {
+        dragStateRef.current.suppressClick = false;
+      }, 40);
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+    };
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".mulazamah-header-anim",
-        { y: 24, opacity: 0.92 },
+        { y: 20, opacity: 0.92 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
+          duration: 0.65,
           stagger: 0.08,
           ease: "power3.out",
           clearProps: "transform",
@@ -299,26 +554,6 @@ export default function Mulazamah() {
   }, []);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".mulazamah-card-item",
-        { y: 18, scale: 0.97, opacity: 0.9 },
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.06,
-          ease: "power3.out",
-          clearProps: "transform",
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [activeFilter]);
-
-  useEffect(() => {
     if (!inView) return;
 
     let index = 0;
@@ -332,6 +567,97 @@ export default function Mulazamah() {
 
     return () => window.clearInterval(timer);
   }, [inView]);
+
+  // Reset posisi drag saat filter berubah
+  useEffect(() => {
+    dragStateRef.current.drag1 = 0;
+    dragStateRef.current.drag2 = 0;
+    if (row1Ref.current) gsap.set(row1Ref.current, { x: 0 });
+    if (row2Ref.current) gsap.set(row2Ref.current, { x: 0 });
+  }, [activeFilter]);
+
+  // Gerak baris berlawanan arah + scroll + geser manual (hanya loop jika item > 1)
+  useEffect(() => {
+    const row1 = row1Ref.current;
+    const row2 = row2Ref.current;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    let scrollOffset1 = 0;
+    let scrollOffset2 = 0;
+
+    const st1 = ScrollTrigger.create({
+      trigger: section,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 0.8,
+      onUpdate: (self) => {
+        scrollOffset1 = -self.progress * 140;
+      },
+    });
+
+    const st2 = ScrollTrigger.create({
+      trigger: section,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 0.8,
+      onUpdate: (self) => {
+        scrollOffset2 = self.progress * 140;
+      },
+    });
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    let autoX1 = 0;
+    let autoX2 = 0;
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const ds = dragStateRef.current;
+
+      if (row1) {
+        if (shouldLoopRow1) {
+          const cycle1 = row1.scrollWidth / 2 || 600;
+          autoX1 -= 22 * dt;
+          const totalX1 = wrapLoopOffset(
+            autoX1 + scrollOffset1 + ds.drag1,
+            cycle1
+          );
+          gsap.set(row1, { x: totalX1 });
+        } else {
+          // Single item: ikut digeser manual/scroll ringan tanpa duplikasi
+          const clampedDrag1 = Math.max(-140, Math.min(140, ds.drag1));
+          gsap.set(row1, { x: clampedDrag1 });
+        }
+      }
+
+      if (row2 && row2Items.length > 0) {
+        if (shouldLoopRow2) {
+          const cycle2 = row2.scrollWidth / 2 || 600;
+          autoX2 += 22 * dt;
+          const totalX2 = wrapLoopOffset(
+            -cycle2 + (autoX2 % cycle2) + scrollOffset2 + ds.drag2,
+            cycle2
+          );
+          gsap.set(row2, { x: totalX2 });
+        } else {
+          const clampedDrag2 = Math.max(-140, Math.min(140, ds.drag2));
+          gsap.set(row2, { x: clampedDrag2 });
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      st1.kill();
+      st2.kill();
+    };
+  }, [filteredItems, row2Items.length, shouldLoopRow1, shouldLoopRow2]);
 
   useEffect(() => {
     const lenis = window.lenis;
@@ -398,39 +724,12 @@ export default function Mulazamah() {
     });
   };
 
-  const handleCardMove = (e) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-
-    gsap.to(card, {
-      rotateY: nx * 7,
-      rotateX: ny * -7,
-      y: -4,
-      duration: 0.35,
-      ease: "power2.out",
-      transformPerspective: 950,
-    });
-  };
-
-  const handleCardLeave = (e) => {
-    gsap.to(e.currentTarget, {
-      rotateY: 0,
-      rotateX: 0,
-      y: 0,
-      duration: 0.45,
-      ease: "elastic.out(1, 0.65)",
-    });
-  };
-
   return (
     <section
       ref={sectionRef}
       className="content-section mulazamah-section portfolio"
       id="mulazamah"
-      style={{ minHeight: "520px", opacity: 1 }}
+      style={{ minHeight: "440px", opacity: 1 }}
     >
       <div className="section-shell">
         <div className="center-heading">
@@ -444,9 +743,9 @@ export default function Mulazamah() {
             className="mulazamah-header-anim"
             style={{
               color: "#94a3b8",
-              marginBottom: "22px",
-              fontSize: "15px",
-              minHeight: "24px",
+              marginBottom: "18px",
+              fontSize: "14.5px",
+              minHeight: "22px",
             }}
           >
             {typed || description}
@@ -459,7 +758,7 @@ export default function Mulazamah() {
               flexWrap: "wrap",
               justifyContent: "center",
               gap: "8px",
-              marginBottom: "32px",
+              marginBottom: "24px",
             }}
           >
             {filterCategories.map((cat) => {
@@ -470,7 +769,7 @@ export default function Mulazamah() {
                   type="button"
                   onClick={() => setActiveFilter(cat)}
                   style={{
-                    padding: "7px 16px",
+                    padding: "6px 15px",
                     borderRadius: "999px",
                     border: isActive
                       ? "1px solid rgba(56, 189, 248, 0.6)"
@@ -479,7 +778,7 @@ export default function Mulazamah() {
                       ? "rgba(56, 189, 248, 0.16)"
                       : "rgba(18, 28, 49, 0.72)",
                     color: isActive ? "#38bdf8" : "#cbd5e1",
-                    fontSize: "12.5px",
+                    fontSize: "12px",
                     fontWeight: isActive ? 600 : 500,
                     cursor: "pointer",
                     transition: "all 0.25s ease",
@@ -492,163 +791,99 @@ export default function Mulazamah() {
           </div>
         </div>
 
+        {/* Baris Kartu Berlawanan Arah + Bisa Digeser Manual */}
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: "18px",
-            perspective: "1100px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "14px",
+            overflow: "hidden",
+            padding: "4px 0 8px",
           }}
         >
-          {filteredItems.map((item) => (
-            <article
-              key={item.id}
-              className="mulazamah-card-item"
-              onClick={() => setSelectedItem(item)}
-              onMouseMove={handleCardMove}
-              onMouseLeave={handleCardLeave}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setSelectedItem(item);
-                }
-              }}
+          {/* Baris 1 */}
+          <div
+            onPointerDown={(e) => handleRowPointerDown(1, e)}
+            style={{
+              overflow: "hidden",
+              width: "100%",
+              touchAction: "pan-y",
+              display: "flex",
+              justifyContent: shouldLoopRow1 ? "flex-start" : "center",
+            }}
+          >
+            <div
+              ref={row1Ref}
               style={{
-                position: "relative",
                 display: "flex",
-                alignItems: "center",
                 gap: "16px",
-                padding: "14px",
-                minHeight: "126px",
-                borderRadius: "18px",
-                overflow: "hidden",
-                cursor: "pointer",
-                background:
-                  "linear-gradient(135deg, rgba(25, 37, 63, 0.88) 0%, rgba(16, 25, 45, 0.94) 100%)",
-                border: "1px solid rgba(148, 163, 184, 0.18)",
-                boxShadow:
-                  "0 14px 32px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
-                transformStyle: "preserve-3d",
+                width: "max-content",
+                willChange: "transform",
               }}
             >
-              {/* Foto blur di latar belakang kartu */}
-              <img
-                src={item.image}
-                alt=""
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  inset: "-12px",
-                  width: "calc(100% + 24px)",
-                  height: "calc(100% + 24px)",
-                  objectFit: "cover",
-                  opacity: 0.34,
-                  filter: "blur(11px) saturate(1.3) contrast(1.05)",
-                  transform: "scale(1.16)",
-                  pointerEvents: "none",
-                }}
-              />
-              <div
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "linear-gradient(105deg, rgba(11, 18, 34, 0.52) 0%, rgba(15, 23, 42, 0.72) 52%, rgba(20, 31, 54, 0.84) 100%)",
-                  pointerEvents: "none",
-                }}
-              />
+              {row1Items.map((item) => (
+                <MulazamahCard
+                  key={`r1-${item.id}`}
+                  item={item}
+                  onSelect={setSelectedItem}
+                  shouldIgnoreClick={shouldIgnoreClick}
+                />
+              ))}
+              {shouldLoopRow1 &&
+                row1Items.map((item, idx) => (
+                  <MulazamahCard
+                    key={`r1-dup-${item.id}-${idx}`}
+                    item={item}
+                    onSelect={setSelectedItem}
+                    shouldIgnoreClick={shouldIgnoreClick}
+                    isDuplicate
+                  />
+                ))}
+            </div>
+          </div>
 
-              {/* Thumbnail Kotak di Sisi Kiri */}
+          {/* Baris 2 (hanya muncul kalau ada lebih dari 1 item) */}
+          {row2Items.length > 0 && (
+            <div
+              onPointerDown={(e) => handleRowPointerDown(2, e)}
+              style={{
+                overflow: "hidden",
+                width: "100%",
+                touchAction: "pan-y",
+                display: "flex",
+                justifyContent: shouldLoopRow2 ? "flex-start" : "center",
+              }}
+            >
               <div
+                ref={row2Ref}
                 style={{
-                  position: "relative",
-                  zIndex: 1,
-                  flex: "0 0 96px",
-                  width: "96px",
-                  height: "96px",
-                  borderRadius: "14px",
-                  overflow: "hidden",
-                  background: "#0f172a",
-                  border: "1px solid rgba(255, 255, 255, 0.14)",
-                  boxShadow: "0 8px 18px rgba(2, 6, 23, 0.45)",
+                  display: "flex",
+                  gap: "16px",
+                  width: "max-content",
+                  willChange: "transform",
                 }}
               >
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  loading="eager"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(180deg, rgba(2, 6, 23, 0.48) 0%, transparent 55%)",
-                  }}
-                />
-                <span
-                  style={{
-                    position: "absolute",
-                    top: "7px",
-                    left: "8px",
-                    fontSize: "10.5px",
-                    fontWeight: 700,
-                    color: "#f8fafc",
-                    textShadow: "0 1px 4px rgba(0, 0, 0, 0.85)",
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  {item.level}
-                </span>
+                {row2Items.map((item) => (
+                  <MulazamahCard
+                    key={`r2-${item.id}`}
+                    item={item}
+                    onSelect={setSelectedItem}
+                    shouldIgnoreClick={shouldIgnoreClick}
+                  />
+                ))}
+                {shouldLoopRow2 &&
+                  row2Items.map((item, idx) => (
+                    <MulazamahCard
+                      key={`r2-dup-${item.id}-${idx}`}
+                      item={item}
+                      onSelect={setSelectedItem}
+                      shouldIgnoreClick={shouldIgnoreClick}
+                      isDuplicate
+                    />
+                  ))}
               </div>
-
-              {/* Konten Teks di Sisi Kanan */}
-              <div
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  flex: 1,
-                  minWidth: 0,
-                  paddingRight: "6px",
-                }}
-              >
-                <h3
-                  style={{
-                    margin: "0 0 6px",
-                    fontSize: "16.5px",
-                    fontWeight: 700,
-                    color: "#f8fafc",
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {item.title}
-                </h3>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "12.5px",
-                    lineHeight: 1.5,
-                    color: "#cbd5e1",
-                    display: "-webkit-box",
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                  }}
-                >
-                  {item.subtitle}
-                </p>
-              </div>
-            </article>
-          ))}
+            </div>
+          )}
         </div>
       </div>
 
