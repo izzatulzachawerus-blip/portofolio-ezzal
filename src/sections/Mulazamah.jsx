@@ -183,12 +183,40 @@ const items = [
     ],
     modalTitle: "Recipefinder — Recipe JS",
     modalDesc:
-      "Akses hasil deployment latihan web Django online melalui tautan di bawah ini:",
+      "Akses hasil deployment latihan web Recipe online melalui tautan di bawah ini:",
     links: [
       {
         label: "Buka Aplikasi Recipes",
         meta: "Live Demo • izzal.Recipfinder.com",
         href: "https://recipes-cook-culinova.netlify.app/",
+        type: "link",
+      },
+    ],
+  },
+  {
+    id: "popup_JS",
+    title: "HSI-BS",
+    subtitle: "Deploy & Membuat Kantin HSI-BS.",
+    image: "/hsi.jpg",
+    alt: "Dashboard",
+    tags: ["Project", "Kantin"],
+    category: "Project",
+    level: "JS-lanjutan",
+    summary:
+      "Implementasi pembelajaran pemrograman web menggunakan JS dan Dummyjson yang di-deploy secara online.",
+    highlights: [
+      "Backend JS aktif di cloud",
+      "Latihan Pengulangan, database & template",
+      "Bisa diakses langsung lewat browser",
+    ],
+    modalTitle: "Dashboard — Kantin HSI-BS",
+    modalDesc:
+      "Akses hasil deployment latihan Pengulangan online melalui tautan di bawah ini:",
+    links: [
+      {
+        label: "Buka Aplikasi Dashboard",
+        meta: "Live Demo • izzal.Kantin HSI-BS.com",
+        href: "https://project-dashboard-hsibs.netlify.app/",
         type: "link",
       },
     ],
