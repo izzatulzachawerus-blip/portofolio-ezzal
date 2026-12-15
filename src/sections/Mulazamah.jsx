@@ -168,7 +168,7 @@ const items = [
   {
     id: "popup_JS",
     title: "RecipesFinder",
-    subtitle: "Deploy & latihan project web Django online.",
+    subtitle: "Deploy & latihan project web Recipe online.",
     image: "/recipe.jpg",
     alt: "Pythonanywhere",
     tags: ["Project", "Recipe"],
