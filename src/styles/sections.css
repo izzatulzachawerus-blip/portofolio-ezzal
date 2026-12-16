@@ -1301,3 +1301,6 @@ main {
   padding: 90px 0;
   overflow: hidden;
 }
+.services-section::after {
+  display: none;
+}

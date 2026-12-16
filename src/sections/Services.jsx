@@ -249,7 +249,12 @@ export default function Services() {
         y: isInView ? 0 : 12,
       }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      style={{ minHeight: "380px" }}
+      style={{
+        position: "relative",
+        minHeight: "380px",
+        paddingBottom: "110px",
+        overflow: "visible",
+      }}
     >
       <div className="section-shell services-layout">
         <div className="section-copy">
@@ -463,6 +468,38 @@ export default function Services() {
             )}
           </AnimatePresence>
         </div>
+      </div>
+
+      {/* Gelombang bawah Services yang menutup mulus ke section Skills */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "-2%",
+          right: "-2%",
+          bottom: "-1px",
+          height: "84px",
+          pointerEvents: "none",
+          zIndex: 15,
+        }}
+      >
+        <svg
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          style={{ width: "100%", height: "100%", display: "block" }}
+        >
+          <path
+            d="M0,56 C320,12 680,118 1080,46 C1260,14 1365,34 1440,52"
+            fill="none"
+            stroke="#38bdf8"
+            strokeOpacity="0.32"
+            strokeWidth="2"
+          />
+          <path
+            d="M0,56 C320,12 680,118 1080,46 C1260,14 1365,34 1440,52 L1440,120 L0,120 Z"
+            fill="#060c17"
+          />
+        </svg>
       </div>
     </motion.section>
   );

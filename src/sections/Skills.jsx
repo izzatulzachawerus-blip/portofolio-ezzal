@@ -416,11 +416,23 @@ export default function Skills() {
         </motion.div>
       </div>
 
-      <div className="autopilot-bottom-left">
+      <motion.div
+        className="autopilot-bottom-left"
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 72, x: -48 }}
+        whileInView={
+          prefersReducedMotion ? undefined : { opacity: 1, y: 0, x: 0 }
+        }
+        viewport={{ once: false, amount: 0.25 }}
+        transition={{
+          duration: 0.75,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        style={{ willChange: "transform, opacity" }}
+      >
         <div className="autopilot-giant-text" aria-hidden="true">
           SKILLS
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
