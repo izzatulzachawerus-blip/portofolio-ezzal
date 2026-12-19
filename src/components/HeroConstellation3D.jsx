@@ -33,9 +33,9 @@ export default function HeroConstellation3D() {
     const boxGeo = new THREE.BoxGeometry(boxSize, boxSize, boxSize);
     const edgesGeo = new THREE.EdgesGeometry(boxGeo);
     const edgesMat = new THREE.LineBasicMaterial({
-      color: 0x60a5fa,
+      color: 0xa69b8b,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.65,
     });
     const wireframeBox = new THREE.LineSegments(edgesGeo, edgesMat);
     group.add(wireframeBox);
@@ -61,10 +61,10 @@ export default function HeroConstellation3D() {
     pointsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
     const pointsMat = new THREE.PointsMaterial({
-      color: 0xe2e8f0,
-      size: 0.075,
+      color: 0xf2f0eb,
+      size: 0.11,
       transparent: true,
-      opacity: 0.92,
+      opacity: 1,
     });
 
     const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
@@ -79,9 +79,9 @@ export default function HeroConstellation3D() {
     );
 
     const linesMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xe8e4dc,
       transparent: true,
-      opacity: 0.25,
+      opacity: 0.58,
     });
 
     const linesMesh = new THREE.LineSegments(linesGeo, linesMat);

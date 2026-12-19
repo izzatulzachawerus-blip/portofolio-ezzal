@@ -299,10 +299,10 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
         cursor: "grab",
         userSelect: "none",
         background:
-          "linear-gradient(135deg, rgba(25, 37, 63, 0.9) 0%, rgba(16, 25, 45, 0.96) 100%)",
-        border: "1px solid rgba(148, 163, 184, 0.18)",
+          "linear-gradient(135deg, rgba(54, 51, 47, 0.92) 0%, rgba(41, 39, 36, 0.98) 100%)",
+        border: "1px solid rgba(166, 155, 139, 0.28)",
         boxShadow:
-          "0 14px 30px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+          "0 14px 30px rgba(20, 19, 17, 0.45), inset 0 1px 0 rgba(242, 240, 235, 0.08)",
         transition: "border-color 0.25s ease, box-shadow 0.25s ease",
       }}
     >
@@ -317,8 +317,8 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
           width: "calc(100% + 24px)",
           height: "calc(100% + 24px)",
           objectFit: "cover",
-          opacity: 0.34,
-          filter: "blur(11px) saturate(1.3) contrast(1.05)",
+          opacity: 0.28,
+          filter: "blur(11px) sepia(0.25) saturate(0.95) contrast(1.05)",
           transform: "scale(1.16)",
           pointerEvents: "none",
         }}
@@ -329,7 +329,7 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(105deg, rgba(11, 18, 34, 0.52) 0%, rgba(15, 23, 42, 0.72) 52%, rgba(20, 31, 54, 0.84) 100%)",
+            "linear-gradient(105deg, rgba(41, 39, 36, 0.58) 0%, rgba(41, 39, 36, 0.78) 52%, rgba(33, 31, 29, 0.88) 100%)",
           pointerEvents: "none",
         }}
       />
@@ -343,9 +343,9 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
           height: "88px",
           borderRadius: "14px",
           overflow: "hidden",
-          background: "#0f172a",
-          border: "1px solid rgba(255, 255, 255, 0.14)",
-          boxShadow: "0 8px 18px rgba(2, 6, 23, 0.45)",
+          background: "#292724",
+          border: "1px solid rgba(242, 240, 235, 0.16)",
+          boxShadow: "0 8px 18px rgba(20, 19, 17, 0.45)",
         }}
       >
         <img
@@ -365,7 +365,7 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(180deg, rgba(2, 6, 23, 0.52) 0%, transparent 58%)",
+              "linear-gradient(180deg, rgba(41, 39, 36, 0.55) 0%, transparent 58%)",
           }}
         />
         <span
@@ -375,7 +375,7 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
             left: "7px",
             fontSize: "10px",
             fontWeight: 700,
-            color: "#f8fafc",
+            color: "#F2F0EB",
             textShadow: "0 1px 4px rgba(0, 0, 0, 0.85)",
             letterSpacing: "0.02em",
           }}
@@ -398,7 +398,7 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
             margin: "0 0 5px",
             fontSize: "16px",
             fontWeight: 700,
-            color: "#f8fafc",
+            color: "#F2F0EB",
             lineHeight: 1.25,
           }}
         >
@@ -409,7 +409,7 @@ function MulazamahCard({ item, onSelect, shouldIgnoreClick, isDuplicate = false 
             margin: 0,
             fontSize: "12.5px",
             lineHeight: 1.48,
-            color: "#cbd5e1",
+            color: "#E8E4DC",
             display: "-webkit-box",
             WebkitLineClamp: 2,
             WebkitBoxOrient: "vertical",
@@ -452,7 +452,6 @@ export default function Mulazamah() {
     [activeFilter]
   );
 
-  // Jika hasil filter cuma 1 item, tampilkan 1 baris dengan 1 kartu saja (tidak di-double)
   const { row1Items, row2Items } = useMemo(() => {
     if (filteredItems.length <= 1) {
       return { row1Items: filteredItems, row2Items: [] };
@@ -568,7 +567,6 @@ export default function Mulazamah() {
     return () => window.clearInterval(timer);
   }, [inView]);
 
-  // Reset posisi drag saat filter berubah
   useEffect(() => {
     dragStateRef.current.drag1 = 0;
     dragStateRef.current.drag2 = 0;
@@ -576,7 +574,6 @@ export default function Mulazamah() {
     if (row2Ref.current) gsap.set(row2Ref.current, { x: 0 });
   }, [activeFilter]);
 
-  // Gerak baris berlawanan arah + scroll + geser manual (hanya loop jika item > 1)
   useEffect(() => {
     const row1 = row1Ref.current;
     const row2 = row2Ref.current;
@@ -626,7 +623,6 @@ export default function Mulazamah() {
           );
           gsap.set(row1, { x: totalX1 });
         } else {
-          // Single item: ikut digeser manual/scroll ringan tanpa duplikasi
           const clampedDrag1 = Math.max(-140, Math.min(140, ds.drag1));
           gsap.set(row1, { x: clampedDrag1 });
         }
@@ -742,7 +738,7 @@ export default function Mulazamah() {
             id="mulazamah-desc"
             className="mulazamah-header-anim"
             style={{
-              color: "#94a3b8",
+              color: "#E8E4DC",
               marginBottom: "18px",
               fontSize: "14.5px",
               minHeight: "22px",
@@ -772,14 +768,14 @@ export default function Mulazamah() {
                     padding: "6px 15px",
                     borderRadius: "999px",
                     border: isActive
-                      ? "1px solid rgba(56, 189, 248, 0.6)"
-                      : "1px solid rgba(148, 163, 184, 0.18)",
+                      ? "1px solid #A69B8B"
+                      : "1px solid rgba(166, 155, 139, 0.28)",
                     background: isActive
-                      ? "rgba(56, 189, 248, 0.16)"
-                      : "rgba(18, 28, 49, 0.72)",
-                    color: isActive ? "#38bdf8" : "#cbd5e1",
+                      ? "#A69B8B"
+                      : "rgba(54, 51, 47, 0.85)",
+                    color: isActive ? "#292724" : "#E8E4DC",
                     fontSize: "12px",
-                    fontWeight: isActive ? 600 : 500,
+                    fontWeight: isActive ? 700 : 500,
                     cursor: "pointer",
                     transition: "all 0.25s ease",
                   }}
@@ -791,7 +787,6 @@ export default function Mulazamah() {
           </div>
         </div>
 
-        {/* Baris Kartu Berlawanan Arah + Bisa Digeser Manual */}
         <div
           style={{
             display: "flex",
@@ -801,7 +796,6 @@ export default function Mulazamah() {
             padding: "4px 0 8px",
           }}
         >
-          {/* Baris 1 */}
           <div
             onPointerDown={(e) => handleRowPointerDown(1, e)}
             style={{
@@ -842,7 +836,6 @@ export default function Mulazamah() {
             </div>
           </div>
 
-          {/* Baris 2 (hanya muncul kalau ada lebih dari 1 item) */}
           {row2Items.length > 0 && (
             <div
               onPointerDown={(e) => handleRowPointerDown(2, e)}
@@ -895,7 +888,7 @@ export default function Mulazamah() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(2, 6, 23, 0.84)",
+            background: "rgba(41, 39, 36, 0.88)",
             backdropFilter: "blur(8px)",
             display: "flex",
             alignItems: "center",
@@ -910,14 +903,14 @@ export default function Mulazamah() {
             className="video-popup-box multi-video"
             style={{
               position: "relative",
-              background: "linear-gradient(165deg, #0f172a 0%, #090e1a 100%)",
-              border: "1px solid rgba(56, 189, 248, 0.25)",
+              background: "linear-gradient(165deg, #35322e 0%, #292724 100%)",
+              border: "1px solid rgba(166, 155, 139, 0.35)",
               borderRadius: "22px",
               padding: "26px",
               maxWidth: "560px",
               width: "100%",
               textAlign: "left",
-              boxShadow: "0 28px 65px rgba(0, 0, 0, 0.65)",
+              boxShadow: "0 28px 65px rgba(0, 0, 0, 0.6)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -932,9 +925,9 @@ export default function Mulazamah() {
                 width: "34px",
                 height: "34px",
                 borderRadius: "999px",
-                background: "rgba(30, 41, 59, 0.8)",
-                border: "1px solid rgba(148, 163, 184, 0.22)",
-                color: "#e2e8f0",
+                background: "rgba(166, 155, 139, 0.16)",
+                border: "1px solid rgba(166, 155, 139, 0.35)",
+                color: "#F2F0EB",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -962,7 +955,7 @@ export default function Mulazamah() {
                   height: "64px",
                   borderRadius: "14px",
                   objectFit: "cover",
-                  border: "1px solid rgba(56, 189, 248, 0.35)",
+                  border: "1px solid rgba(166, 155, 139, 0.45)",
                   flexShrink: 0,
                 }}
               />
@@ -974,7 +967,7 @@ export default function Mulazamah() {
                     gap: "5px",
                     fontSize: "11.5px",
                     fontWeight: 600,
-                    color: "#38bdf8",
+                    color: "#A69B8B",
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
                   }}
@@ -984,7 +977,7 @@ export default function Mulazamah() {
                 </span>
                 <h2
                   style={{
-                    color: "#f8fafc",
+                    color: "#F2F0EB",
                     margin: "3px 0 0",
                     fontSize: "21px",
                     lineHeight: 1.25,
@@ -998,7 +991,7 @@ export default function Mulazamah() {
             <p
               className="modal-stagger"
               style={{
-                color: "#cbd5e1",
+                color: "#E8E4DC",
                 fontSize: "14px",
                 lineHeight: 1.65,
                 margin: "0 0 14px",
@@ -1010,8 +1003,8 @@ export default function Mulazamah() {
             <div
               className="modal-stagger"
               style={{
-                background: "rgba(30, 41, 59, 0.45)",
-                border: "1px solid rgba(148, 163, 184, 0.14)",
+                background: "rgba(41, 39, 36, 0.65)",
+                border: "1px solid rgba(166, 155, 139, 0.22)",
                 borderRadius: "14px",
                 padding: "12px 14px",
                 marginBottom: "18px",
@@ -1024,11 +1017,11 @@ export default function Mulazamah() {
                   gap: "6px",
                   fontSize: "12px",
                   fontWeight: 600,
-                  color: "#94a3b8",
+                  color: "#A69B8B",
                   marginBottom: "8px",
                 }}
               >
-                <BookOpen size={14} color="#38bdf8" />
+                <BookOpen size={14} color="#A69B8B" />
                 <span>Yang Tersedia di Dalamnya:</span>
               </div>
               <ul
@@ -1049,12 +1042,12 @@ export default function Mulazamah() {
                       alignItems: "center",
                       gap: "8px",
                       fontSize: "13px",
-                      color: "#e2e8f0",
+                      color: "#F2F0EB",
                     }}
                   >
                     <CheckCircle2
                       size={15}
-                      style={{ color: "#38bdf8", flexShrink: 0 }}
+                      style={{ color: "#A69B8B", flexShrink: 0 }}
                     />
                     <span>{point}</span>
                   </li>
@@ -1065,7 +1058,7 @@ export default function Mulazamah() {
             <p
               className="modal-stagger"
               style={{
-                color: "#94a3b8",
+                color: "#A69B8B",
                 fontSize: "13px",
                 marginBottom: "12px",
               }}
@@ -1081,58 +1074,76 @@ export default function Mulazamah() {
                 gap: "10px",
               }}
             >
-              {selectedItem.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="doc-button"
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "12px",
-                    padding: "12px 16px",
-                    borderRadius: "14px",
-                    background: "rgba(56, 189, 248, 0.12)",
-                    border: "1px solid rgba(56, 189, 248, 0.35)",
-                    color: "#f8fafc",
-                    textDecoration: "none",
-                    transition: "all 0.2s ease",
-                  }}
-                >
-                  <span
+              {selectedItem.links.map((link) => {
+                const IconComp =
+                  link.type === "folder"
+                    ? FolderOpen
+                    : link.type === "doc"
+                    ? FileText
+                    : ExternalLink;
+
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: "10px",
+                      gap: "12px",
+                      padding: "12px 14px",
+                      borderRadius: "14px",
+                      textDecoration: "none",
+                      background: "rgba(41, 39, 36, 0.85)",
+                      border: "1px solid rgba(166, 155, 139, 0.28)",
+                      color: "#F2F0EB",
+                      transition: "all 0.25s ease",
                     }}
                   >
-                    {link.type === "folder" && (
-                      <FolderOpen size={19} color="#38bdf8" />
-                    )}
-                    {link.type === "doc" && (
-                      <FileText size={19} color="#38bdf8" />
-                    )}
-                    {link.type === "link" && (
-                      <ExternalLink size={19} color="#38bdf8" />
-                    )}
-                    <span>
-                      <strong style={{ display: "block", fontSize: "14px" }}>
-                        {link.label}
-                      </strong>
-                      {link.meta && (
-                        <small style={{ color: "#94a3b8", fontSize: "11.5px" }}>
-                          {link.meta}
-                        </small>
-                      )}
+                    <span
+                      style={{
+                        width: "38px",
+                        height: "38px",
+                        borderRadius: "10px",
+                        background: "rgba(166, 155, 139, 0.16)",
+                        border: "1px solid rgba(166, 155, 139, 0.3)",
+                        color: "#E8E4DC",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <IconComp size={18} />
                     </span>
-                  </span>
-                  <ArrowUpRight size={17} color="#38bdf8" />
-                </a>
-              ))}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: "13.5px",
+                          fontWeight: 600,
+                          color: "#F2F0EB",
+                        }}
+                      >
+                        {link.label}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: "11.5px",
+                          color: "#A69B8B",
+                          marginTop: "2px",
+                        }}
+                      >
+                        {link.meta}
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      style={{ color: "#A69B8B", flexShrink: 0 }}
+                    />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

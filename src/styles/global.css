@@ -1,26 +1,32 @@
 :root {
   font-family: "Manrope", sans-serif;
-  color: #0f172a;
-  background: #f4f7fc;
+  color: #292724;
+  background: #F2F0EB;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --bg-light: #f4f7fc;
-  --bg-light-alt: #eaf0f9;
-  --bg-dark: #0b1220;
-  --bg-dark-alt: #10192d;
-  --surface-light: #ffffff;
-  --surface-dark: #131f38;
-  --blue: #2563eb;
-  --blue-bright: #3b82f6;
-  --sky: #38bdf8;
-  --text-dark: #0f172a;
-  --text-muted-dark: #475569;
-  --text-light: #f8fafc;
-  --text-muted-light: #94a3b8;
+  --cream: #F2F0EB;
+  --warm-beige: #E8E4DC;
+  --dark-charcoal: #292724;
+  --warm-gray: #A69B8B;
+  --bg-light: #F2F0EB;
+  --bg-light-alt: #E8E4DC;
+  --bg-dark: #292724;
+  --bg-dark-alt: #35322e;
+  --surface-light: #F2F0EB;
+  --surface-dark: #35322e;
+  --blue: #A69B8B;
+  --blue-bright: #A69B8B;
+  --sky: #A69B8B;
+  --text-dark: #292724;
+  --text-muted-dark: #57534e;
+  --text-light: #F2F0EB;
+  --text-muted-light: #A69B8B;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -33,8 +39,8 @@ html {
 
 body {
   min-width: 320px;
-  background: var(--bg-light);
-  color: var(--text-dark);
+  background: var(--cream);
+  color: var(--dark-charcoal);
 }
 
 button,
@@ -47,15 +53,15 @@ button {
 }
 
 ::selection {
-  color: #ffffff;
-  background: #2563eb;
+  color: #F2F0EB;
+  background: #A69B8B;
 }
 
 .site-footer {
   width: 100%;
-  background: #090f1c;
-  color: #94a3b8;
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: #292724;
+  color: #E8E4DC;
+  border-top: 1px solid rgba(166, 155, 139, 0.25);
 }
 
 .site-footer > * {
@@ -75,5 +81,5 @@ button {
 }
 
 .site-footer strong {
-  color: #f8fafc;
+  color: #F2F0EB;
 }

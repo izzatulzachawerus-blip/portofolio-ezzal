@@ -171,29 +171,29 @@ function ServiceCard3D({ service, index, isInView, onOpenTab }) {
             gap: "8px",
           }}
         >
-          <h3 style={{ color: "#0f172a", margin: 0 }}>{title}</h3>
+          <h3 style={{ color: "#292724", margin: 0 }}>{title}</h3>
           <span
             style={{
               fontSize: "11px",
               fontWeight: 600,
               padding: "3px 9px",
               borderRadius: "999px",
-              background: "rgba(37, 99, 235, 0.1)",
-              border: "1px solid rgba(37, 99, 235, 0.22)",
-              color: "#1d4ed8",
+              background: "rgba(166, 155, 139, 0.22)",
+              border: "1px solid rgba(166, 155, 139, 0.45)",
+              color: "#292724",
             }}
           >
             {badge}
           </span>
         </div>
-        <p style={{ color: "#475569", marginTop: "8px" }}>{text}</p>
+        <p style={{ color: "#57534e", marginTop: "8px" }}>{text}</p>
         <span
           style={{
             display: "inline-block",
             marginTop: "10px",
             fontSize: "12px",
             fontWeight: 600,
-            color: "#2563eb",
+            color: "#A69B8B",
           }}
         >
           Buka tab detail →
@@ -204,7 +204,7 @@ function ServiceCard3D({ service, index, isInView, onOpenTab }) {
         className="card-index"
         style={{
           transform: "translateZ(20px)",
-          color: "#64748b",
+          color: "#A69B8B",
         }}
       >
         0{index + 1}
@@ -301,9 +301,9 @@ export default function Services() {
                 style={{
                   padding: "24px",
                   borderRadius: "20px",
-                  background: "linear-gradient(160deg, #0f172a 0%, #09101d 100%)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  boxShadow: "0 22px 48px rgba(15, 23, 42, 0.22)",
+                  background: "linear-gradient(160deg, #35322e 0%, #292724 100%)",
+                  border: "1px solid rgba(166, 155, 139, 0.35)",
+                  boxShadow: "0 22px 48px rgba(41, 39, 36, 0.24)",
                   transformStyle: "preserve-3d",
                 }}
               >
@@ -326,9 +326,9 @@ export default function Services() {
                       gap: "8px",
                       padding: "8px 14px",
                       borderRadius: "999px",
-                      border: "1px solid rgba(148, 163, 184, 0.3)",
-                      background: "rgba(30, 41, 59, 0.9)",
-                      color: "#f8fafc",
+                      border: "1px solid rgba(166, 155, 139, 0.35)",
+                      background: "rgba(54, 51, 47, 0.9)",
+                      color: "#F2F0EB",
                       fontSize: "13px",
                       fontWeight: 500,
                       cursor: "pointer",
@@ -360,13 +360,14 @@ export default function Services() {
                             padding: "6px 12px",
                             borderRadius: "999px",
                             border: isCurrent
-                              ? "1px solid rgba(56, 189, 248, 0.65)"
-                              : "1px solid rgba(148, 163, 184, 0.2)",
+                              ? "1px solid #A69B8B"
+                              : "1px solid rgba(166, 155, 139, 0.25)",
                             background: isCurrent
-                              ? "rgba(37, 99, 235, 0.28)"
-                              : "rgba(15, 23, 42, 0.75)",
-                            color: isCurrent ? "#f8fafc" : "#94a3b8",
+                              ? "#A69B8B"
+                              : "rgba(41, 39, 36, 0.8)",
+                            color: isCurrent ? "#292724" : "#E8E4DC",
                             fontSize: "12px",
+                            fontWeight: isCurrent ? 700 : 500,
                             cursor: "pointer",
                           }}
                         >
@@ -389,9 +390,9 @@ export default function Services() {
                     className="service-icon"
                     style={{
                       margin: 0,
-                      color: "#38bdf8",
-                      background: "rgba(56, 189, 248, 0.12)",
-                      borderColor: "rgba(56, 189, 248, 0.28)",
+                      color: "#F2F0EB",
+                      background: "rgba(166, 155, 139, 0.18)",
+                      borderColor: "rgba(166, 155, 139, 0.35)",
                     }}
                   >
                     <ActiveIcon size={22} strokeWidth={1.8} />
@@ -403,7 +404,7 @@ export default function Services() {
                         fontWeight: 700,
                         letterSpacing: "0.08em",
                         textTransform: "uppercase",
-                        color: "#38bdf8",
+                        color: "#A69B8B",
                       }}
                     >
                       {activeService.badge}
@@ -412,7 +413,7 @@ export default function Services() {
                       style={{
                         margin: "2px 0 0",
                         fontSize: "21px",
-                        color: "#f8fafc",
+                        color: "#F2F0EB",
                       }}
                     >
                       {activeService.title}
@@ -425,7 +426,7 @@ export default function Services() {
                     margin: "0 0 16px",
                     fontSize: "14.5px",
                     lineHeight: 1.7,
-                    color: "#cbd5e1",
+                    color: "#E8E4DC",
                   }}
                 >
                   {activeService.summary}
@@ -449,16 +450,16 @@ export default function Services() {
                         alignItems: "center",
                         gap: "8px",
                         fontSize: "13.5px",
-                        color: "#e2e8f0",
-                        background: "rgba(30, 41, 59, 0.65)",
+                        color: "#F2F0EB",
+                        background: "rgba(54, 51, 47, 0.75)",
                         padding: "10px 12px",
                         borderRadius: "12px",
-                        border: "1px solid rgba(148, 163, 184, 0.16)",
+                        border: "1px solid rgba(166, 155, 139, 0.24)",
                       }}
                     >
                       <CheckCircle2
                         size={16}
-                        style={{ flexShrink: 0, color: "#38bdf8" }}
+                        style={{ flexShrink: 0, color: "#A69B8B" }}
                       />
                       <span>{item}</span>
                     </li>
@@ -491,13 +492,13 @@ export default function Services() {
           <path
             d="M0,56 C320,12 680,118 1080,46 C1260,14 1365,34 1440,52"
             fill="none"
-            stroke="#38bdf8"
-            strokeOpacity="0.32"
+            stroke="#A69B8B"
+            strokeOpacity="0.38"
             strokeWidth="2"
           />
           <path
             d="M0,56 C320,12 680,118 1080,46 C1260,14 1365,34 1440,52 L1440,120 L0,120 Z"
-            fill="#060c17"
+            fill="#292724"
           />
         </svg>
       </div>

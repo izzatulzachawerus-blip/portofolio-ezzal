@@ -24,8 +24,8 @@ const aboutImages = [
 ];
 
 const cardStyle = {
-  background: "rgba(15, 23, 42, 0.52)",
-  border: "1px solid rgba(148, 163, 184, 0.12)",
+  background: "rgba(54, 51, 47, 0.72)",
+  border: "1px solid rgba(166, 155, 139, 0.25)",
   borderRadius: "16px",
   padding: "20px 22px",
   backdropFilter: "blur(8px)",
@@ -36,14 +36,14 @@ const cardTitleStyle = {
   fontSize: "16px",
   fontWeight: 600,
   letterSpacing: "0.03em",
-  color: "rgba(226, 232, 240, 0.86)",
+  color: "#F2F0EB",
 };
 
 const cardTextStyle = {
   margin: 0,
   fontSize: "14.5px",
   lineHeight: 1.7,
-  color: "rgba(148, 163, 184, 0.7)",
+  color: "#E8E4DC",
 };
 
 function About3DRing({ images, onSelectImage }) {
@@ -182,13 +182,13 @@ function About3DRing({ images, onSelectImage }) {
                 overflow: "hidden",
                 border:
                   cosVal > 0.7
-                    ? "1.5px solid rgba(248, 250, 252, 0.45)"
-                    : "1px solid rgba(148, 163, 184, 0.16)",
+                    ? "1.5px solid rgba(242, 240, 235, 0.55)"
+                    : "1px solid rgba(166, 155, 139, 0.25)",
                 boxShadow:
                   cosVal > 0.7
-                    ? "0 26px 50px rgba(0, 0, 0, 0.65)"
-                    : "0 12px 24px rgba(0, 0, 0, 0.35)",
-                background: "rgba(15, 23, 42, 0.85)",
+                    ? "0 26px 50px rgba(20, 19, 17, 0.65)"
+                    : "0 12px 24px rgba(20, 19, 17, 0.35)",
+                background: "#292724",
                 padding: 0,
                 cursor: isDragging ? "grabbing" : "pointer",
                 transform: `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotateY}deg) scale(${scale})`,
@@ -353,7 +353,7 @@ export default function About() {
             position: "fixed",
             inset: 0,
             zIndex: 99999,
-            background: "rgba(3, 7, 18, 0.95)",
+            background: "rgba(41, 39, 36, 0.95)",
             backdropFilter: "blur(10px)",
             display: "flex",
             flexDirection: "column",
@@ -378,9 +378,9 @@ export default function About() {
               width: "44px",
               height: "44px",
               borderRadius: "999px",
-              border: "1px solid rgba(248, 250, 252, 0.25)",
-              background: "rgba(15, 23, 42, 0.88)",
-              color: "#f8fafc",
+              border: "1px solid rgba(242, 240, 235, 0.25)",
+              background: "rgba(41, 39, 36, 0.9)",
+              color: "#F2F0EB",
               fontSize: "24px",
               lineHeight: 1,
               display: "grid",
@@ -422,16 +422,16 @@ export default function About() {
               style={{
                 padding: "8px 16px",
                 borderRadius: "999px",
-                border: "1px solid rgba(148, 163, 184, 0.3)",
-                background: "rgba(15, 23, 42, 0.9)",
-                color: "#f8fafc",
+                border: "1px solid rgba(166, 155, 139, 0.35)",
+                background: "#292724",
+                color: "#F2F0EB",
                 fontSize: "13px",
                 cursor: "pointer",
               }}
             >
               ← Sebelumnya
             </button>
-            <span style={{ fontSize: "13px", color: "#cbd5e1" }}>
+            <span style={{ fontSize: "13px", color: "#E8E4DC" }}>
               {fullscreenIndex + 1} / {aboutImages.length}
             </span>
             <button
@@ -440,9 +440,9 @@ export default function About() {
               style={{
                 padding: "8px 16px",
                 borderRadius: "999px",
-                border: "1px solid rgba(148, 163, 184, 0.3)",
-                background: "rgba(15, 23, 42, 0.9)",
-                color: "#f8fafc",
+                border: "1px solid rgba(166, 155, 139, 0.35)",
+                background: "#292724",
+                color: "#F2F0EB",
                 fontSize: "13px",
                 cursor: "pointer",
               }}
