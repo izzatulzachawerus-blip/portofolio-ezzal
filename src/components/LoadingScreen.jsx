@@ -1,8 +1,3 @@
-/*
-From Uiverse.io by AqFox - https://uiverse.io/AqFox/young-dragon-29
-MIT License, Copyright (c) AqFox (Aquilix)
-*/
-
 import React, { useEffect, useState } from "react";
 import "./LoadingScreen.css";
 
@@ -21,7 +16,6 @@ export default function LoadingScreen({ onComplete }) {
     const tick = (now) => {
       const elapsed = now - startTime;
       const rawRatio = Math.min(elapsed / duration, 1);
-      // Kurva halus supaya persentase tetap terasa berjalan konsisten selama 15 detik
       const eased = 1 - Math.pow(1 - rawRatio, 1.45);
       const nextValue = rawRatio >= 1 ? 100 : Math.floor(eased * 100);
 
@@ -93,10 +87,6 @@ export default function LoadingScreen({ onComplete }) {
             <div
               className={`preloader-fill ${isDone ? "is-done" : ""}`}
               style={{ width: `${progress}%` }}
-            />
-            <span
-              className={`preloader-marker ${isDone ? "is-done" : ""}`}
-              style={{ left: `${progress}%` }}
             />
           </div>
         </div>

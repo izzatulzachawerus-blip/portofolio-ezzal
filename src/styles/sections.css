@@ -78,7 +78,7 @@ main {
 
 .intro-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero-visual {
@@ -96,6 +96,8 @@ main {
 }
 
 .eyebrow {
+  position: relative;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -224,14 +226,14 @@ main {
   pointer-events: none;
 }
 
-/* Foto portrait: digedein lagi & agak ke atasin dikit */
+/* Foto portrait: agak ke kiri & naik dikit */
 .hero-name-portrait {
   position: absolute;
-  left: 42%;
-  top: 45%;
-  transform: translate(-50%, -51%);
+  left: 46%;
+  top: 26%;
+  transform: translate(-50%, -50%);
   z-index: 2;
-  height: clamp(390px, 52vw, 620px);
+  height: clamp(260px, 34vw, 390px);
   max-height: none;
   width: auto;
   object-fit: contain;
@@ -239,16 +241,16 @@ main {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 58%,
-    rgba(0, 0, 0, 0.45) 70%,
-    transparent 78%
+    #000 62%,
+    rgba(0, 0, 0, 0.45) 74%,
+    transparent 82%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 58%,
-    rgba(0, 0, 0, 0.45) 70%,
-    transparent 78%
+    #000 62%,
+    rgba(0, 0, 0, 0.45) 74%,
+    transparent 82%
   );
 }
 
@@ -1000,10 +1002,10 @@ main {
   }
 
   .hero-name-portrait {
-    left: 46%;
-    top: 45%;
-    transform: translate(-50%, -51%);
-    height: clamp(290px, 76vw, 420px);
+    left: 47%;
+    top: 28%;
+    transform: translate(-50%, -50%);
+    height: clamp(210px, 52vw, 290px);
   }
 }
 
@@ -1128,15 +1130,15 @@ main {
 @keyframes portraitSlamIn {
   0% {
     opacity: 0;
-    transform: translate(-50%, -42%) scale(1.14);
+    transform: translate(-50%, -40%) scale(1.14);
   }
   65% {
     opacity: 1;
-    transform: translate(-50%, -53%) scale(0.985);
+    transform: translate(-50%, -52%) scale(0.985);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -51%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 

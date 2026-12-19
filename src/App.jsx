@@ -135,6 +135,17 @@ export default function App() {
                   className={`hero-name-portrait ${
                     !showPreloader ? "is-animated" : ""
                   }`}
+                  style={{
+                    position: "absolute",
+                    left: "46%",
+                    top: "26%",
+                    transform: "translate(-50%, -50%)",
+                    height: "clamp(260px, 34vw, 390px)",
+                    width: "auto",
+                    maxHeight: "none",
+                    zIndex: 2,
+                    pointerEvents: "none",
+                  }}
                 />
 
                 <span

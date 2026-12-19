@@ -48,7 +48,7 @@ export default function Navbar() {
         >
           <span className="brand-mark">IZ</span>
           <span className="brand-name">
-            IZ<span>.</span>
+            <span>.</span>
           </span>
         </a>
 
